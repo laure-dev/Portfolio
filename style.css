@@ -1,0 +1,322 @@
+/* =========================
+   1) VARIABLES THEME
+========================= */
+:root {
+  --primary: #02041f;
+  --secondary: #81ecec;
+
+  /* Thème clair */
+  --background: #b7cadd;
+  --surface: #6685ad;
+  --text: #2d3436;
+  --muted: #636e72;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+/* Thème sombre (variables remplacées) */
+body.dark {
+  --background: #0f1115;
+  --surface: #061a41;
+  --text: #f1f2f6;
+  --muted: #b2bec3;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+/* =========================
+   2) BASE
+========================= */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background: var(--background);
+  color: var(--text);
+  animation: fadeIn 0.8s ease-out;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+h1, h2, h3 {
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Animation d'entrée */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================
+   3) HERO
+========================= */
+.hero {
+  position: relative; /* ✅ indispensable pour .hero-top */
+  background: linear-gradient(135deg, var(--secondary), var(--primary));
+  color: white;
+  text-align: center;
+  padding: 80px 20px;
+  transition: background 0.25s ease;
+}
+
+body.dark .hero {
+  background: linear-gradient(135deg, #0f172a, #134e4a);
+}
+
+/* Place le toggle en haut à droite du hero */
+.hero-top {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+}
+
+/* Typo dans le hero */
+.hero h1 {
+  font-size: 48px;
+  margin: 0;
+}
+
+.hero p {
+  font-size: 22px;
+  margin-top: 10px;
+}
+
+/* =========================
+   4) SECTIONS
+========================= */
+.section {
+  padding: 80px 20px;
+  max-width: 900px;
+  margin: auto;
+  min-height: 70vh; /* enlève plus tard si tu veux */
+}
+
+.section h2 {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+/* Texte un peu plus doux en dark */
+body.dark p {
+  color: var(--muted);
+}
+
+/* =========================
+   5) PROJETS / CARTES
+========================= */
+.projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  padding: 20px;
+  border-radius: 16px;
+  transition: transform 0.2s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.12);
+}
+
+/* =========================
+   6) CONTACT BUTTON
+========================= */
+.contact {
+  text-align: center;
+}
+
+.button {
+  display: inline-block;
+  background: var(--primary);
+  color: white;
+  padding: 14px 22px;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: transform 0.2s ease, box-shadow 0.3s ease, background-color 0.25s ease;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+.button:active {
+  transform: translateY(0);
+}
+
+/* =========================
+   7) REVEAL AU SCROLL
+========================= */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================
+   8) TOGGLE "IPHONE"
+========================= */
+.toggle {
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+}
+
+/* La capsule */
+.toggle-track {
+  width: 58px;
+  height: 34px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  background: rgba(255,255,255,0.25);
+  border: 1px solid rgba(255,255,255,0.35);
+  transition: background 0.25s ease;
+  backdrop-filter: blur(6px);
+}
+
+/* Le rond */
+.toggle-thumb {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: white;
+  color: #111;
+  transform: translateX(0);
+  transition: transform 0.25s ease;
+  box-shadow: 0 8px 18px rgba(0,0,0,0.2);
+}
+
+/* Thumb à droite en dark */
+body.dark .toggle-thumb {
+  transform: translateX(24px);
+}
+
+/* Track plus “vert” en dark */
+body.dark .toggle-track {
+  background: rgba(0, 206, 201, 0.35);
+}
+
+/* Petit effet au clic */
+.toggle:active .toggle-thumb {
+  transform: translateX(0) scale(0.97);
+}
+body.dark .toggle:active .toggle-thumb {
+  transform: translateX(24px) scale(0.97);
+}
+
+/* =========================
+   9) MORPH LUNE → SOLEIL
+========================= */
+.theme-svg {
+  display: block;
+  overflow: visible;
+}
+
+.theme-svg .sun circle,
+.theme-svg .sun line,
+.theme-svg .moon {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Clair : lune visible, soleil caché */
+.theme-svg .moon {
+  opacity: 1;
+  transform-origin: 12px 12px;
+  transform: rotate(0deg) scale(1);
+  transition: transform 0.6s ease, opacity 0.35s ease;
+}
+
+.theme-svg .sun {
+  opacity: 0;
+  transform-origin: 12px 12px;
+  transform: rotate(-90deg) scale(0.6);
+  transition: transform 0.6s ease, opacity 0.35s ease;
+}
+
+.theme-svg .rays line {
+  stroke-dasharray: 6;
+  stroke-dashoffset: 6;
+  transition: stroke-dashoffset 0.45s ease;
+}
+
+/* Dark : soleil visible, lune cachée */
+body.dark .theme-svg .moon {
+  opacity: 0;
+  transform: rotate(90deg) scale(0.6);
+}
+
+body.dark .theme-svg .sun {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+body.dark .theme-svg .rays line {
+  stroke-dashoffset: 0;
+}
+
+/* =========================
+   10) POP (au clic)
+   - au cas où ton JS cible .theme-icon
+   - et/ou si tu veux cibler .toggle-thumb
+========================= */
+.theme-icon,
+.toggle-thumb {
+  will-change: transform;
+}
+
+.theme-icon.pop,
+.toggle-thumb.pop {
+  animation: iconPop 0.22s ease;
+}
+
+@keyframes iconPop {
+  0% { transform: scale(1); }
+  60% { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+
+/* =========================
+   11) ACCESSIBILITÉ
+========================= */
+@media (prefers-reduced-motion: reduce) {
+  body { animation: none; }
+  .reveal { transition: none; transform: none; opacity: 1; }
+  .theme-svg .moon, .theme-svg .sun, .theme-svg .rays line { transition: none; }
+  .toggle-thumb { transition: none; }
+}
+.card-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.card-link:focus-visible {
+  outline: 3px solid rgba(129, 236, 236, 0.7);
+  outline-offset: 4px;
+}
+
+.card-link:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 18px 45px rgba(0,0,0,0.18);
+}
